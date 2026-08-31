@@ -51,6 +51,8 @@
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
 
+void blink_led(void);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -157,8 +159,16 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 {
     if (htim->Instance == TIM6)
     {
+        // __HAL_RCC_GPIOD_CLK_ENABLE(); // either this or set gpiod sleep mode disable in gpio init
         printf("%s", some_data);
+        blink_led();
+        // __HAL_RCC_GPIOD_CLK_DISABLE();
     }
+}
+
+void blink_led(void)
+{
+    HAL_GPIO_TogglePin(LD_GRN_GPIO_Port, LD_GRN_Pin);
 }
 
 /* USER CODE END 4 */
