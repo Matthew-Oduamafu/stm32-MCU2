@@ -112,7 +112,7 @@ int main(void)
 
         // Resume the SysTick interrupt after waking up
         HAL_ResumeTick();
-
+    
         /* USER CODE END WHILE */
 
         /* USER CODE BEGIN 3 */
